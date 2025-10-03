@@ -1,0 +1,372 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+  
+    body {
+      background-color: black;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      position: relative;
+      width: 90vw;
+      height: 90vh;
+    }
+
+    .sun {
+      width: 120px;
+      height: 120px;
+      background-color: yellow;
+      background-size: cover;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 80px 30px yellow;
+      z-index: 10;
+    }
+
+    .planet-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      transform: translate(-50%, -50%);
+    }
+
+    .planet {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Real planet images */
+    .mercury { 
+      width: 20px; height: 20px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg'); 
+      animation: orbitMercury 4s linear infinite; 
+    }
+    .venus { 
+      width: 28px; height: 28px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg'); 
+      animation: orbitVenus 6s linear infinite; 
+    }
+    .earth { 
+      width: 34px; height: 34px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg'); 
+      animation: orbitEarth 8s linear infinite; 
+    }
+    .mars { 
+      width: 30px; height: 30px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg'); 
+      animation: orbitMars 10s linear infinite; 
+    }
+    .jupiter { 
+      width: 60px; height: 60px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg'); 
+      animation: orbitJupiter 18s linear infinite; 
+    }
+    .saturn { 
+      width: 55px; height: 55px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg'); 
+      animation: orbitSaturn 22s linear infinite; 
+      position: relative;
+    }
+    .saturn::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 90px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(20deg);
+      z-index: -1;
+    }
+    .uranus { 
+      width: 44px; height: 44px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg'); 
+      animation: orbitUranus 26s linear infinite; 
+    }
+    .neptune { 
+      width: 44px; height: 44px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg'); 
+      animation: orbitNeptune 30s linear infinite; 
+    }
+
+    /* Orbit animations */
+    @keyframes orbitMercury {
+      from { transform: rotate(0deg) translateX(90px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(90px) rotate(-360deg); }
+    }
+    @keyframes orbitVenus {
+      from { transform: rotate(0deg) translateX(110px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(110px) rotate(-360deg); }
+    }
+    @keyframes orbitEarth {
+      from { transform: rotate(0deg) translateX(150px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+    }
+    @keyframes orbitMars {
+      from { transform: rotate(0deg) translateX(190px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+    }
+    @keyframes orbitJupiter {
+      from { transform: rotate(0deg) translateX(250px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(250px) rotate(-360deg); }
+    }
+    @keyframes orbitSaturn {
+      from { transform: rotate(0deg) translateX(360px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(330px) rotate(-360deg); }
+    }
+    @keyframes orbitUranus {
+      from { transform: rotate(0deg) translateX(399px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(379px) rotate(-360deg); }
+    }
+    @keyframes orbitNeptune {
+      from { transform: rotate(0deg) translateX(440px) rotate(-0deg); }
+      to   { transform: rotate(360deg) translateX(430px) rotate(-360deg); }
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: black;
+      background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+      background-size: 200px 200px, 150px 150px, 100px 100px;
+      background-position: 0 0, 50px 50px, 100px 100px;
+      animation: twinkle 5s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sun"></div>
+    <div class="planet-container"><div class="planet mercury"></div></div>
+    <div class="planet-container"><div class="planet venus"></div></div>
+    <div class="planet-container"><div class="planet earth"></div></div>
+    <div class="planet-container"><div class="planet mars"></div></div>
+    <div class="planet-container"><div class="planet jupiter"></div></div>
+    <div class="planet-container"><div class="planet saturn"></div></div>
+    <div class="planet-container"><div class="planet uranus"></div></div>
+    <div class="planet-container"><div class="planet neptune"></div></div>
+  </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+  
+    body {
+      background-color: black;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      position: relative;
+      width: 90vw;
+      height: 90vh;
+    }
+
+    .sun {
+      width: 120px;
+      height: 120px;
+      background-color: yellow;
+      background-size: cover;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 80px 30px yellow;
+      z-index: 10;
+    }
+
+    .planet-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      transform: translate(-50%, -50%);
+    }
+
+    .planet {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Real planet images */
+    .mercury { 
+      width: 20px; height: 20px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg'); 
+      animation: orbitMercury 4s linear infinite; 
+    }
+    .venus { 
+      width: 28px; height: 28px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg'); 
+      animation: orbitVenus 6s linear infinite; 
+    }
+    .earth { 
+      width: 34px; height: 34px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg'); 
+      animation: orbitEarth 8s linear infinite; 
+    }
+    .mars { 
+      width: 30px; height: 30px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg'); 
+      animation: orbitMars 10s linear infinite; 
+    }
+    .jupiter { 
+      width: 60px; height: 60px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg'); 
+      animation: orbitJupiter 18s linear infinite; 
+    }
+    .saturn { 
+      width: 55px; height: 55px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg'); 
+      animation: orbitSaturn 22s linear infinite; 
+      position: relative;
+    }
+    /* .saturn::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 90px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(20deg);
+      z-index: -1;
+    } */
+    .uranus { 
+      width: 44px; height: 44px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg'); 
+      animation: orbitUranus 26s linear infinite; 
+    }
+    .neptune { 
+      width: 44px; height: 44px; 
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg'); 
+      animation: orbitNeptune 30s linear infinite; 
+    }
+
+    /* Orbit animations (adjusted for fit) */
+    @keyframes orbitMercury {
+      from { transform: rotate(0deg) translateX(90px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(90px) rotate(-360deg); }
+    }
+    @keyframes orbitVenus {
+      from { transform: rotate(0deg) translateX(110px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(110px) rotate(-360deg); }
+    }
+    @keyframes orbitEarth {
+      from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+    }
+    @keyframes orbitMars {
+      from { transform: rotate(0deg) translateX(190px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(190px) rotate(-360deg); }
+    }
+    @keyframes orbitJupiter {
+      from { transform: rotate(0deg) translateX(230px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(230px) rotate(-360deg); }
+    }
+    @keyframes orbitSaturn {
+      from { transform: rotate(0deg) translateX(270px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(270px) rotate(-360deg); }
+    }
+    @keyframes orbitUranus {
+      from { transform: rotate(0deg) translateX(310px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(310px) rotate(-360deg); }
+    }
+    @keyframes orbitNeptune {
+      from { transform: rotate(0deg) translateX(350px) rotate(0deg); }
+      to   { transform: rotate(360deg) translateX(350px) rotate(-360deg); }
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: black;
+      background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+      background-size: 200px 200px, 150px 150px, 100px 100px;
+      background-position: 0 0, 50px 50px, 100px 100px;
+      animation: twinkle 5s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sun"></div>
+    <div class="planet-container"><div class="planet mercury"></div></div>
+    <div class="planet-container"><div class="planet venus"></div></div>
+    <div class="planet-container"><div class="planet earth"></div></div>
+    <div class="planet-container"><div class="planet mars"></div></div>
+    <div class="planet-container"><div class="planet jupiter"></div></div>
+    <div class="planet-container"><div class="planet saturn"></div></div>
+    <div class="planet-container"><div class="planet uranus"></div></div>
+    <div class="planet-container"><div class="planet neptune"></div></div>
+  </div>
+</body>
+</html>
